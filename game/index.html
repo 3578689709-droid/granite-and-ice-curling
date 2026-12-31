@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRANITE &amp; ICE — Championship Curling</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Broadcast HUD -->
+    <header class="hud-top" aria-label="Scoreboard and game status">
+      <div id="card-red" class="team-card team-red">
+        <div class="team-emblem">
+          <span class="stone-pip pip-red"></span>
+        </div>
+        <div class="team-meta">
+          <div class="team-title-row">
+            <span id="name-red" class="team-name">TEAM RED</span>
+            <span id="hammer-red" class="hammer-badge hidden" title="Hammer (Last Rock Advantage)">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M14.7 3.3a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4l-2.3 2.3a1 1 0 0 1-1.4 0l-.8-.8-7.8 7.8a1.5 1.5 0 0 1-2.1 0l-1.4-1.4a1.5 1.5 0 0 1 0-2.1l7.8-7.8-.8-.8a1 1 0 0 1 0-1.4l2.8-1.8z"/></svg>
+              <span>HAMMER</span>
+            </span>
+          </div>
+          <div id="rack-red" class="stone-rack" aria-label="Red stones remaining"></div>
+        </div>
+        <div id="score-red" class="team-score">0</div>
+      </div>
+
+      <div class="match-center">
+        <div class="brand-line">
+          <span class="brand-mark">GRANITE &amp; ICE</span>
+          <span id="mode-pill" class="mode-pill">VS AI · PRO</span>
+        </div>
+        <div class="end-status-row">
+          <span id="end-label" class="end-badge">END 1 / 4</span>
+          <span id="shot-indicator" class="shot-badge neutral">OPEN HOUSE</span>
+        </div>
+      </div>
+
+      <div id="card-yellow" class="team-card team-yellow">
+        <div id="score-yellow" class="team-score">0</div>
+        <div class="team-meta align-right">
+          <div class="team-title-row right">
+            <span id="hammer-yellow" class="hammer-badge hidden" title="Hammer (Last Rock Advantage)">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M14.7 3.3a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4l-2.3 2.3a1 1 0 0 1-1.4 0l-.8-.8-7.8 7.8a1.5 1.5 0 0 1-2.1 0l-1.4-1.4a1.5 1.5 0 0 1 0-2.1l7.8-7.8-.8-.8a1 1 0 0 1 0-1.4l2.8-1.8z"/></svg>
+              <span>HAMMER</span>
+            </span>
+            <span id="name-yellow" class="team-name">AI GOLD</span>
+          </div>
+          <div id="rack-yellow" class="stone-rack right" aria-label="Yellow stones remaining"></div>
+        </div>
+        <div class="team-emblem">
+          <span class="stone-pip pip-yellow"></span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-sound" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+        <button id="btn-help" class="icon-btn" type="button" title="Rules &amp; Controls (H)" aria-label="Help">
+          <span>?</span>
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause Menu (P / Esc)" aria-label="Pause">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Ice Rink Stage -->
+    <main class="rink-stage">
+      <div class="canvas-frame">
+        <canvas id="rink-canvas" width="1400" height="680"></canvas>
+
+        <!-- Turn / Phase Banner Floating Compactly -->
+        <div id="turn-banner" class="turn-banner hidden">
+          <span id="turn-dot" class="turn-dot"></span>
+          <span id="turn-text">RED TO THROW</span>
+        </div>
+
+        <!-- Title Screen Overlay -->
+        <section id="overlay-title" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Start Game">
+          <div class="modal-card title-card">
+            <div class="title-eyebrow">OLYMPIC SHEET A · CHAMPIONSHIP EDITION</div>
+            <h1 class="game-title">GRANITE <span class="amp">&amp;</span> ICE</h1>
+            <p class="game-subtitle">Precision top-down curling with authentic curl physics, tactical sweeping, momentum collisions, and adaptive AI.</p>
+
+            <div class="config-grid">
+              <div class="config-group">
+                <label class="config-label">Match Mode</label>
+                <div class="segmented" data-setting="mode">
+                  <button type="button" class="seg-btn active" data-value="ai">1P vs AI</button>
+                  <button type="button" class="seg-btn" data-value="pvp">2P Local</button>
+                </div>
+              </div>
+
+              <div class="config-group" id="ai-skill-group">
+                <label class="config-label">AI Skill</label>
+                <div class="segmented" data-setting="difficulty">
+                  <button type="button" class="seg-btn" data-value="casual">Casual</button>
+                  <button type="button" class="seg-btn active" data-value="pro">Club Pro</button>
+                  <button type="button" class="seg-btn" data-value="olympic">Olympic</button>
+                </div>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">Ends</label>
+                <div class="segmented" data-setting="ends">
+                  <button type="button" class="seg-btn active" data-value="4">4 Ends</button>
+                  <button type="button" class="seg-btn" data-value="6">6 Ends</button>
+                  <button type="button" class="seg-btn" data-value="8">8 Ends</button>
+                </div>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">Stones / Team</label>
+                <div class="segmented" data-setting="stonesPerTeam">
+                  <button type="button" class="seg-btn" data-value="4">4 Rocks</button>
+                  <button type="button" class="seg-btn active" data-value="6">6 Rocks</button>
+                  <button type="button" class="seg-btn" data-value="8">8 Rocks</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="title-actions">
+              <button id="btn-start-match" class="primary-btn" type="button">Step Onto The Ice</button>
+              <button id="btn-title-help" class="secondary-btn" type="button">How to Play</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- End Summary Overlay -->
+        <section id="overlay-end" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-label="End Summary">
+          <div class="modal-card summary-card">
+            <div id="end-summary-eyebrow" class="title-eyebrow">END 1 COMPLETE</div>
+            <h2 id="end-summary-headline" class="summary-headline">TEAM RED SCORES +2</h2>
+            <p id="end-summary-hammer" class="summary-note">AI Gold receives the Hammer for End 2.</p>
+            <div id="end-scoreboard-table" class="linescore-wrap"></div>
+            <div class="modal-actions">
+              <button id="btn-next-end" class="primary-btn" type="button">Begin End 2</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Match Complete Overlay -->
+        <section id="overlay-match" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-label="Match Result">
+          <div class="modal-card summary-card">
+            <div id="match-eyebrow" class="title-eyebrow">FINAL SCORE · CHAMPIONSHIP SHEET</div>
+            <h2 id="match-headline" class="summary-headline">TEAM RED WINS!</h2>
+            <p id="match-subline" class="summary-note">Final Score 6 – 4 across 4 Ends</p>
+            <div id="match-scoreboard-table" class="linescore-wrap"></div>
+            <div class="modal-actions">
+              <button id="btn-rematch" class="primary-btn" type="button">Play Rematch</button>
+              <button id="btn-back-title" class="secondary-btn" type="button">Match Setup</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="overlay-pause" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-label="Paused">
+          <div class="modal-card compact-card">
+            <div class="title-eyebrow">MATCH PAUSED</div>
+            <h2 class="summary-headline">Timeout on Ice</h2>
+            <div id="pause-scoreboard-table" class="linescore-wrap"></div>
+            <div class="stack-actions">
+              <button id="btn-resume" class="primary-btn" type="button">Resume Match</button>
+              <button id="btn-pause-help" class="secondary-btn" type="button">Rules &amp; Controls</button>
+              <button id="btn-restart" class="secondary-btn" type="button">Restart Match</button>
+              <button id="btn-quit-title" class="ghost-btn" type="button">Return to Title</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Help / Rules Overlay -->
+        <section id="overlay-help" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-label="How to Play">
+          <div class="modal-card help-card">
+            <div class="title-eyebrow">SKIP'S HANDBOOK</div>
+            <h2 class="summary-headline">Controls &amp; Curling Rules</h2>
+            <div class="help-columns">
+              <div class="help-col">
+                <h3>Controls</h3>
+                <ul class="help-list">
+                  <li><strong>Mouse Aim &amp; Throw:</strong> Move cursor across the ice to aim line &amp; weight. Click (or press, fine-tune, and release) to deliver.</li>
+                  <li><strong>Keyboard Aim:</strong> <kbd>↑</kbd>/<kbd>↓</kbd> or <kbd>W</kbd>/<kbd>S</kbd> aim angle; <kbd>←</kbd>/<kbd>→</kbd> or <kbd>A</kbd>/<kbd>D</kbd> adjust weight; <kbd>Space</kbd>/<kbd>Enter</kbd> to throw.</li>
+                  <li><strong>Curl Spin:</strong> <kbd>Q</kbd>/<kbd>E</kbd>, Right-Click, Mouse Wheel, or the bottom toggle switches <em>In-Turn (CW)</em> and <em>Out-Turn (CCW)</em>.</li>
+                  <li><strong>Sweep Ice:</strong> Hold <kbd>Space</kbd> or <strong>Left Mouse</strong> while your stone glides past the near hog line. Sweeping cuts friction by 24% and straightens curl!</li>
+                  <li><strong>Shortcuts:</strong> <kbd>P</kbd>/<kbd>Esc</kbd> Pause · <kbd>H</kbd> Help · <kbd>M</kbd> Mute Audio.</li>
+                </ul>
+              </div>
+              <div class="help-col">
+                <h3>Official Rules</h3>
+                <ul class="help-list">
+                  <li><strong>Scoring:</strong> After all stones in an end are thrown, only the team closest to the center <em>Button</em> scores — 1 point per stone inside/touching the 12-foot ring that is closer than the opponent's best stone.</li>
+                  <li><strong>Hammer:</strong> The golden Hammer icon marks last-rock advantage. After a scoring end, the <em>other</em> team earns the Hammer. In a 0–0 Blank End, the Hammer is retained.</li>
+                  <li><strong>Hog &amp; Back Lines:</strong> Thrown stones must fully clear the far red Hog Line (unless striking an in-play rock) and stay inside the sideboards and before the Back Line.</li>
+                  <li><strong>Extra End:</strong> If tied after the final regulation end, sudden-death Extra Ends decide the winner!</li>
+                </ul>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button id="btn-close-help" class="primary-btn" type="button">Got It</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Telemetry & Controls Bar -->
+    <footer class="hud-bottom" aria-label="Delivery and sweeping controls">
+      <div class="control-block power-block">
+        <div class="meter-header">
+          <span class="meter-label">DELIVERY WEIGHT</span>
+          <span id="power-readout" class="meter-value">BUTTON · 46%</span>
+        </div>
+        <div class="meter-track power-track">
+          <div id="power-fill" class="meter-fill power-fill" style="width: 46%"></div>
+          <span class="tick" style="left: 26%" title="Guard"></span>
+          <span class="tick major" style="left: 46%" title="Button"></span>
+          <span class="tick" style="left: 74%" title="Takeout"></span>
+        </div>
+        <div class="meter-zones">
+          <span>HOG</span>
+          <span>GUARD</span>
+          <span>BUTTON</span>
+          <span>TAKEOUT</span>
+        </div>
+      </div>
+
+      <div class="control-block curl-block">
+        <span class="meter-label">CURL ROTATION</span>
+        <button id="btn-curl-toggle" class="curl-toggle cw" type="button" title="Switch Curl (Q / E / Right-Click)">
+          <span id="curl-icon" class="curl-icon">↻</span>
+          <span id="curl-label">IN-TURN · CW</span>
+        </button>
+      </div>
+
+      <div class="control-block sweep-block">
+        <div class="meter-header">
+          <span class="meter-label">BROOM SWEEP</span>
+          <span id="sweep-readout" class="meter-value">READY</span>
+        </div>
+        <div class="meter-track sweep-track">
+          <div id="sweep-fill" class="meter-fill sweep-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="control-block hints-block">
+        <div id="dynamic-hint" class="hint-text">
+          Aim on ice &amp; <strong>Click / Space</strong> to throw · <strong>Q/E</strong> Curl · Hold <strong>Space / Click</strong> to sweep
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script defer src="./config.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./physics.js"></script>
+  <script defer src="./ai.js"></script>
+  <script defer src="./renderer.js"></script>
+  <script defer src="./game.js"></script>
+</body>
+</html>
