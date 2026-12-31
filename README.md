@@ -1,3 +1,7 @@
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/3578689709-droid/granite-and-ice-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/3578689709-droid/granite-and-ice-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+
 # GRANITE & ICE — Championship Curling
 
 An original, offline-ready desktop browser curling game featuring realistic 2D curl and sweeping physics, momentum-based granite collisions, an adaptive simulation-backed AI opponent, procedural ice textures and 3D-shaded stones, and synthesized WebAudio sound effects with zero external dependencies.
